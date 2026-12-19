@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serverless Guestbook</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>☁️ Serverless Guestbook</h1>
+    <p class="subtitle">Route 53 &rarr; API Gateway &rarr; Lambda &rarr; DynamoDB, all on AWS</p>
+    <div class="counter-badge">
+      <span class="counter-label">Visitors</span>
+      <span id="visitor-count" class="counter-value">&hellip;</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Sign the Guestbook</h2>
+      <form id="comment-form">
+        <label for="name-input">Name</label>
+        <input id="name-input" type="text" maxlength="50" placeholder="Your name" required />
+
+        <label for="message-input">Message</label>
+        <textarea id="message-input" maxlength="500" rows="3" placeholder="Say hello!" required></textarea>
+
+        <button type="submit">Post Comment</button>
+        <p id="form-error" class="form-error"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Comments</h2>
+      <ul id="comments-list" class="comments-list">
+        <li class="comment-loading">Loading comments&hellip;</li>
+      </ul>
+    </section>
+
+    <section class="card admin-card">
+      <button id="admin-toggle" class="admin-toggle-btn" type="button">Admin Tools &#9662;</button>
+      <div id="admin-panel" class="admin-panel hidden">
+        <label for="admin-key-input">Admin key</label>
+        <input id="admin-key-input" type="password" placeholder="x-admin-key value" />
+        <p class="admin-hint">Enter the admin key, then click "Delete" on any comment above to remove it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for the AWS Serverless Capstone tutorial. See <code>README.md</code> for the full build guide.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
